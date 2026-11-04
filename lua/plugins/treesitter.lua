@@ -5,7 +5,7 @@ return {
 		config.setup({
 			auto_install = true,
 			sync_install = true,
-			ensure_installed = { "lua", "javascript", "typescript", "vue" },
+			ensure_installed = { "lua", "javascript", "typescript", "vue", "go", "gomod", "gosum" },
 			ignore_install = {},
       highlight = { enable = true },
       indent = { enable = true },

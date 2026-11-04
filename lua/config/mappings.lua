@@ -97,6 +97,7 @@ vim.api.nvim_create_autocmd("BufWritePre", {
           ["eslint"] = false,
           ["prettier"] = false,
           ["null-ls"] = true,
+          ["gopls"] = true,
         }
 
         return use_client[client.name]

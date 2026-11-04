@@ -13,6 +13,7 @@ return {
           "lua_ls",
           "ts_ls",
           "vue_ls",
+          "gopls",
         },
       })
     end,
@@ -28,6 +29,15 @@ return {
 
       vim.lsp.config("vue_ls", {
         capabilities = capabilities,
+      })
+
+      vim.lsp.config("gopls", {
+        capabilities = capabilities,
+        settings = {
+          gopls = {
+            staticcheck = true,
+          },
+        },
       })
 
       vim.lsp.config("helm_ls", {
