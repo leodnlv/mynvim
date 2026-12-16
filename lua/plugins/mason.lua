@@ -61,6 +61,24 @@ return {
 
       vim.lsp.config("eslint", {
         capabilities = capabilities,
+        -- Root at the package that owns the ESLint config so the server resolves that
+        -- package's eslint, not one hoisted to the monorepo/lockfile root.
+        root_dir = function(bufnr, on_dir)
+          local root = vim.fs.root(bufnr, {
+            "eslint.config.js",
+            "eslint.config.mjs",
+            "eslint.config.cjs",
+            "eslint.config.ts",
+            "eslint.config.mts",
+            "eslint.config.cts",
+          })
+          if root then
+            on_dir(root)
+          end
+        end,
+        settings = {
+          experimental = { useFlatConfig = true },
+        },
       })
 
       vim.lsp.config("ts_ls", {
