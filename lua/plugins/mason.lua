@@ -15,6 +15,9 @@ return {
           "vue_ls",
           "gopls",
         },
+        automatic_enable = {
+          exclude = { "stylua" },
+        },
       })
     end,
   },
